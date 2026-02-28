@@ -7,6 +7,14 @@
 (function () {
   'use strict';
 
+  // On mobile viewport, start with nav menu closed (desktop keeps details open for visible nav)
+  (function initMobileNav() {
+    var details = document.getElementById('nav-details');
+    if (details && window.matchMedia('(max-width: 768px)').matches) {
+      details.removeAttribute('open');
+    }
+  })();
+
   // Smooth scroll for anchor links
   document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
     anchor.addEventListener('click', function (e) {
@@ -16,6 +24,9 @@
       if (target) {
         e.preventDefault();
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        // Close mobile nav menu after clicking a link
+        var navDetails = document.getElementById('nav-details');
+        if (navDetails && navDetails.open) navDetails.removeAttribute('open');
       }
     });
   });
