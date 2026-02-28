@@ -314,8 +314,26 @@ a:hover {
   grid-template-columns: 1.1fr 0.9fr;
 }
 
-.section-split--image-right .section-image {
+.section-split--image-right .section-image,
+.section-split--image-right .section-video-wrap {
   order: 2;
+  grid-column: 2;
+}
+
+.section-split--image-right .section-body {
+  order: 1;
+  grid-column: 1;
+}
+
+/* Mobile-only title: show on small screens, hide desktop title in body on mobile */
+.mobile-title {
+  display: none;
+  margin: 0 0 1rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.01em;
 }
 
 .section-body {
@@ -330,6 +348,19 @@ a:hover {
 
 .section-image img {
   width: 100%;
+  height: 35rem;
+  object-fit: contain;
+}
+
+/* 4:3 aspect ratio for all section images except profile picture */
+.section-split .section-image img {
+  aspect-ratio: 4 / 3;
+  height: auto;
+  object-fit: cover;
+}
+
+.section#about .section-image img {
+  aspect-ratio: auto;
   height: 35rem;
   object-fit: contain;
 }
@@ -955,8 +986,34 @@ a:hover {
     gap: 1.5rem;
   }
 
-  .section-split--image-right .section-image {
+  .section-split--image-right .section-image,
+  .section-split--image-right .section-video-wrap {
     order: 0;
+    grid-column: auto;
+  }
+
+  .section-split--image-right .section-body {
+    order: 0;
+    grid-column: auto;
+  }
+
+  /* Mobile: show mobile title, hide title inside section-body for consistent order (Title → Image → Content) */
+  .section-split .mobile-title {
+    display: block;
+    order: 1;
+  }
+
+  .section-split .section-image,
+  .section-split .section-video-wrap {
+    order: 2;
+  }
+
+  .section-split .section-body {
+    order: 3;
+  }
+
+  .section-split .section-body > .section-title {
+    display: none;
   }
 
   .services-cards {
